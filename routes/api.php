@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Data\DataController;
+use App\Http\Controllers\Main\Ai\AiController;
 use App\Http\Controllers\Main\MainController;
 use App\Http\Controllers\Main\Salon\SalonMainController;
 use Illuminate\Http\Request;
@@ -30,6 +31,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/salon-archive' , [MainController::class , 'salonArchive']);
         Route::get('/salon/{slug}' , [SalonMainController::class , 'singleSalon']);
         Route::get('/service/reservation/{slug}' , [SalonMainController::class , 'serviceDetail']);
+        Route::post('/ai-message' , [AiController::class , 'aiMessage'])
+             ->middleware('throttle:ai-chat');
     });
      Route::prefix('/admin')->middleware(['auth:sanctum', 'role:super_admin'])->group(function () {
          Route::get('/dashboard' , [DashboardController::class , 'analytics']);

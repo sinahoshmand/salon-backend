@@ -11,6 +11,9 @@ use Database\Seeders\RoleSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\Models\Role;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,6 +30,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+        RateLimiter::for('ai-chat', function (Request $request) {
+            return [
+                Limit::perDay(50)->by(
+                    $request->user()?->id ?? $request->ip()
+                ),
+            ];
+        });
+
+
 //        Artisan::call('optimize:clear');
 //        $author = User::find(1);
 //        $review = "Perfect I liked it very much";
