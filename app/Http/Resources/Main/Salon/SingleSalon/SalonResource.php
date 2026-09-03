@@ -51,6 +51,15 @@ class SalonResource extends JsonResource
                     'price' => $service->price_usd
                 ];
             }),
+            'staffs' => $this->staffs->map(function ($staff) {
+                return [
+                    'id' => $staff->id,
+                    'name' => $staff->name,
+                    'job_title' => $staff->job_title,
+                    'image' => $staff->getFirstMediaUrl('image'),
+                    'social_media' => $staff->social_media
+                ];
+            }),
             'categories' => $this->categories->map(function ($category) {
                 return [
                     'id' => $category->id,

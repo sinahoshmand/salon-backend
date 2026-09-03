@@ -87,20 +87,15 @@ class CategoryController extends Controller
             'en' => $inputs['name'],
         ];
 
-        if($request->hasFile('image')){
-            $imageService->setExclusiveDirectory('uploads'.DIRECTORY_SEPARATOR.'services');
-            $result = $imageService->save($inputs['image'] , 100);
-            $inputs['image'] = $result;
-        }else{
-            $inputs['image'] = $service->image ?? null;
+        if ($request->hasFile('image')) {
+            $service->clearMediaCollection('image');
+            $service->addMediaFromRequest('image')
+                ->toMediaCollection('image');
         }
-
-        if($request->hasFile('icon')){
-            $imageService->setExclusiveDirectory('uploads'.DIRECTORY_SEPARATOR.'icon');
-            $result = $imageService->save($inputs['icon'] , 100);
-            $inputs['icon'] = $result;
-        }else{
-            $inputs['icon'] = $service->icon ?? null;
+        if ($request->hasFile('icon')) {
+            $service->clearMediaCollection('icon');
+            $service->addMediaFromRequest('icon')
+                ->toMediaCollection('icon');
         }
 
         $service->update($inputs);

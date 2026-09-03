@@ -25,7 +25,6 @@ class ServiceResource extends JsonResource
             'slug' => $this->slug,
             'duration' => $this->duration,
             'status' => $this->status == 1 ? "active" : "inactive"
-
         ];
     }
 }

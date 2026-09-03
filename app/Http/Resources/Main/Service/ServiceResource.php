@@ -15,14 +15,13 @@ class ServiceResource extends JsonResource
     public function toArray(Request $request): array
     {
         $locale = $request->lang;
-        $image = $this->image ??  str_replace('\\' , '/' , $this->image);
-        $icon = $this->icon ?? str_replace('\\' , '/' , $this->icon);
+      
         return  [
             'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->getTranslation('name' , $locale ?? 'en'),
-            'image'=> $image,
-            'icon'=> $icon,
+            'image' => $this->getFirstMediaUrl('image'),
+            'icon' => $this->getFirstMediaUrl('icon'),
             'related_services' => $this->services_count
         ];
     }

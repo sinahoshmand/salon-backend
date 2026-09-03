@@ -13,7 +13,7 @@ use LucianoTonet\GroqLaravel\Facades\Groq;
 ////});
 Route::get('/groq/models', function () {
     $models = Groq::models()->list();
-
+    var_dump(function_exists('highlight_file'));
     return collect($models['data'])
         ->map(fn ($model) => [
             'id' => $model['id'],

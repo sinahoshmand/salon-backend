@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Salon\FixedTime\FixedTimeController;
 use App\Http\Controllers\Admin\Salon\Reserve\ReserveController;
 use App\Http\Controllers\Admin\Salon\SalonController;
 use App\Http\Controllers\Admin\Salon\Service\ServiceController;
+use App\Http\Controllers\Admin\Salon\Staff\StaffController;
 use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -33,6 +34,8 @@ Route::prefix('v1')->group(function () {
         Route::get('/service/reservation/{slug}' , [SalonMainController::class , 'serviceDetail']);
         Route::post('/ai-message' , [AiController::class , 'aiMessage'])
              ->middleware('throttle:ai-chat');
+        Route::post('/ai-message-cloud-flair' , [AiController::class , 'aiMessageCloudFlair'])
+            ->middleware('throttle:ai-chat');
     });
      Route::prefix('/admin')->middleware(['auth:sanctum', 'role:super_admin'])->group(function () {
          Route::get('/dashboard' , [DashboardController::class , 'analytics']);
@@ -42,6 +45,7 @@ Route::prefix('v1')->group(function () {
          Route::apiResource('salons' , SalonController::class);
          Route::apiResource('salon-services' , ServiceController::class);
          Route::apiResource('salon-fixed-times' , FixedTimeController::class);
+         Route::apiResource('salon-staff' , StaffController::class);
 
          Route::prefix('reservation')->group(function () {
              Route::get('/dates/{id}' , [ReserveController::class , 'getDates']);

@@ -45,6 +45,11 @@ class Salon extends Model implements HasMedia
         return $this->hasMany(Service::class);
     }
 
+    public function staffs()
+    {
+        return $this->hasMany(SalonStaff::class , 'salon_id');
+    }
+
     public function city()
     {
         return $this->belongsTo(City::class);
